@@ -1,0 +1,133 @@
+/* ============================================================
+   SportSpace styles - Tailwind CSS v4
+   ------------------------------------------------------------
+   1. @theme   - our design tokens. Tailwind turns them into classes,
+                 e.g. --color-teal -> bg-teal, text-teal, border-teal
+   2. base     - page defaults
+   3. components - a few reusable classes (buttons, inputs, cards)
+                 built from Tailwind utilities with @apply
+   Everything else is styled with Tailwind classes in the JSX.
+   ============================================================ */
+@import "tailwindcss";
+
+@theme {
+  /* Deep pool navy */
+  --color-navy-950: #061229;
+  --color-navy-900: #0a1a38;
+  --color-navy-800: #102549;
+  --color-navy-700: #18325e;
+  --color-line: #22406f;
+
+  /* Lane-rope turquoise and water blue */
+  --color-teal: #2fd8c8;
+  --color-teal-light: #6ff0e3;
+  --color-blue: #3d8bfd;
+
+  --color-ink: #eaf2ff;
+  --color-muted: #94a9c9;
+  --color-danger: #ff7a7a;
+  --color-success: #4be3a5;
+  --color-warning: #ffc861;
+
+  /* Polygon purple, used only for blockchain information */
+  --color-polygon: #a57dff;
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-navy-950 font-sans text-ink antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-display font-bold leading-[1.05];
+  }
+
+  :focus-visible {
+    @apply rounded-md outline-3 outline-offset-3 outline-teal;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-[1180px] px-4 md:px-8;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-transparent
+      px-6 py-3 text-base font-bold no-underline transition
+      hover:-translate-y-px disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-primary {
+    @apply bg-teal text-navy-950 shadow-[0_8px_24px_rgba(47,216,200,0.25)] hover:bg-teal-light;
+  }
+  .btn-secondary {
+    @apply border-line bg-transparent text-ink hover:border-teal hover:text-teal;
+  }
+  .btn-danger {
+    @apply border-danger/40 bg-transparent text-danger hover:border-danger hover:bg-danger/10;
+  }
+  .btn-polygon {
+    @apply bg-polygon text-navy-950 hover:bg-[#c2a6ff];
+  }
+  .btn-small {
+    @apply min-h-[38px] px-4 py-1.5 text-sm;
+  }
+
+  /* ---------- Forms ---------- */
+  .label {
+    @apply mb-1.5 block text-sm font-semibold;
+  }
+  .input {
+    @apply min-h-12 w-full rounded-[10px] border-[1.5px] border-line bg-navy-950 px-3.5 py-3 text-base text-ink
+      transition-colors focus:border-teal focus:outline-none;
+  }
+
+  /* ---------- Cards and badges ---------- */
+  .card {
+    @apply flex flex-col overflow-hidden rounded-[26px] border border-line bg-navy-900 transition duration-300
+      hover:-translate-y-1 hover:border-teal/55 hover:shadow-[0_18px_40px_rgba(2,8,23,0.45)];
+  }
+  .panel {
+    @apply rounded-2xl border border-line bg-navy-900;
+  }
+  .badge {
+    @apply inline-block rounded-full bg-navy-700 px-2.5 py-0.5 text-[0.8rem] font-semibold text-ink;
+  }
+
+  /* The signature detail: a striped lane rope like the ones in a pool */
+  .lane-rope {
+    @apply h-2 rounded-full opacity-90;
+    background: repeating-linear-gradient(90deg, var(--color-teal) 0 22px, var(--color-blue) 22px 44px, #fff 44px 52px, var(--color-blue) 52px 74px);
+  }
+
+  /* Unavailable time slots look like a closed lane */
+  .slot-closed {
+    background: repeating-linear-gradient(45deg, var(--color-navy-900) 0 6px, rgb(24 50 94 / 0.55) 6px 12px);
+  }
+
+  /* Hide scrollbars on sideways-scrolling rows but keep them scrollable */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

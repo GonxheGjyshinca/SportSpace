@@ -1,0 +1,23 @@
+# Render "Blueprint": tells Render how to build and run SportSpace.
+# Render -> New -> Blueprint -> pick this repository -> fill in MONGODB_URI -> Apply.
+services:
+  - type: web
+    name: sportspace
+    runtime: node
+    plan: free
+    # Install backend + frontend, then build the React app into frontend/dist
+    buildCommand: npm run install:all && npm run build
+    # Express serves the API and the built React app
+    startCommand: npm start
+    healthCheckPath: /api/blockchain/config
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        sync: false            # Render asks you to paste it (kept secret, not in GitHub)
+      - key: SESSION_SECRET
+        generateValue: true    # Render creates a random secret
+      - key: BLOCKCHAIN_NETWORK
+        value: amoy
+      - key: TZ
+        value: Europe/Budapest
