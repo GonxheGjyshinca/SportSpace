@@ -229,3 +229,9 @@ Status codes: `200`, `201` created, `400` invalid input, `401` not logged in, `4
 3. **Confirm booking** → **Record on Polygon Amoy** → approve in MetaMask → open the Polygonscan link.
 4. **My Bookings** → **Cancel booking** → MetaMask cancels it on-chain → the slot is free again.
 5. Log in as `admin@sportspace.com` → **Admin**: reservations with their on-chain status, add/edit a facility, close a slot, list users, and the **Blockchain** tab.
+## Blockchain network
+
+The project is built for Polygon. The network is chosen with
+BLOCKCHAIN_NETWORK in backend/.env: "amoy" (testnet) or "polygon" (mainnet).
+For mainnet, set BLOCKCHAIN_NETWORK=polygon and deploy the contract from the
+Admin → Blockchain tab with a wallet that has POL.
